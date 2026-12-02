@@ -6,7 +6,6 @@ import PhotoSlot from '@/components/PhotoSlot.vue';
 import PhotoLightbox from '@/components/PhotoLightbox.vue';
 import MapDirections from '@/components/MapDirections.vue';
 import SaveInvitationImage from '@/components/SaveInvitationImage.vue';
-import KittyAccent from '@/components/KittyAccent.vue';
 import ScrollSpotlights from '@/components/ScrollSpotlights.vue';
 import FloatingCherryBlossoms from '@/components/FloatingCherryBlossoms.vue';
 import OpeningEntrance from '@/components/OpeningEntrance.vue';
@@ -15,10 +14,8 @@ import StoryAlbum from '@/components/StoryAlbum.vue';
 import RsvpCard from '@/components/RsvpCard.vue';
 import FloatingMusicControl from '@/components/FloatingMusicControl.vue';
 
-const baseUrl = import.meta.env.BASE_URL;
 const now = ref(Date.now());
 const eventTime = wedding.eventTime;
-const kittyScene = `${import.meta.env.BASE_URL}images/invitation/hello-kitty-scene.svg`;
 let timer = 0;
 const countdown = computed(() => {
   const remaining = Math.max(0, eventTime - now.value);
@@ -59,9 +56,9 @@ function celebrateGift(event: MouseEvent) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bounds = gift.getBoundingClientRect();
   emojiBlast({
-    className: 'wedding-emoji-blast',
-    emojiCount: reduceMotion ? 6 : () => Math.floor(Math.random() * 7) + 18,
-    emojis: ['🎉', '🎁', '💕', '', '✨', '🎀'],
+    className: 'wedding-confetti',
+    emojiCount: reduceMotion ? 6 : 16,
+    emojis: ['·', '✦', '✧', '◇'],
     physics: {
       fontSize: reduceMotion ? { min: 16, max: 21 } : { min: 17, max: 30 },
       gravity: reduceMotion ? 0.4 : 0.28,
@@ -81,7 +78,7 @@ function celebrateGift(event: MouseEvent) {
     process(element) {
       element.setAttribute('aria-hidden', 'true');
     },
-    uniqueness: 6,
+    uniqueness: 4,
   });
 
   if (!reduceMotion) {
@@ -167,12 +164,8 @@ onBeforeUnmount(() => {
 
   <main id="top" tabindex="-1" :inert="!hasOpened" :aria-hidden="!hasOpened">
     <div ref="heroCover" class="hero-cover">
-      <KittyAccent class="cover-decoration cover-decoration-left" variant="bow" />
-      <KittyAccent class="cover-decoration cover-decoration-right" variant="bow" />
       <section class="hero" aria-labelledby="hero-title">
       <header class="just-married">
-        <KittyAccent class="hero-bow hero-bow-left" variant="bow" />
-        <KittyAccent class="hero-bow hero-bow-right" variant="bow" />
         <h1 id="hero-title">
           <svg class="title-arc" viewBox="0 0 500 100" aria-hidden="true" focusable="false">
             <defs><path id="title-arc-path" d="M 48 84 Q 250 -14 452 84" /></defs>
@@ -183,20 +176,17 @@ onBeforeUnmount(() => {
         <div class="kids-and-happiness">
           <div class="child-role">
             <PhotoSlot class="child-portrait child-left" :src="imageSlots.childLeft.src" :label="imageSlots.childLeft.label" :alt="imageSlots.childLeft.alt" ratio="1 / 1" />
-            <KittyAccent class="child-bow" variant="bow" />
             <small>新郎</small>
           </div>
           <span class="double-happiness" aria-hidden="true">囍</span>
           <div class="child-role">
             <PhotoSlot class="child-portrait child-right" :src="imageSlots.childRight.src" :label="imageSlots.childRight.label" :alt="imageSlots.childRight.alt" ratio="1 / 1" />
-            <KittyAccent class="child-bow" variant="bow" />
             <small>新娘</small>
           </div>
         </div>
       </header>
       <PhotoSlot class="hero-artwork" :src="imageSlots.hero.src" :label="imageSlots.hero.label" :alt="imageSlots.hero.alt" ratio="1 / 1" eager />
       <div class="music-card" :data-playing="isPlaying" :data-ready="audioReady" :aria-label="`${music.title}，${music.artist}`">
-        <KittyAccent class="music-kitty" variant="peek" />
         <div class="music-copy">
           <div class="music-meta"><div><strong>{{ music.title }}</strong><span class="music-artist">{{ music.artist }}</span></div><span class="music-status">{{ isPlaying ? 'PLAYING' : 'READY' }}</span></div>
           <div class="music-timeline">
@@ -221,10 +211,13 @@ onBeforeUnmount(() => {
     </div>
 
     <ScrollSpotlights>
-    <div class="transition-happiness" aria-label="双喜与领证纪念">
+    <div class="transition-happiness" aria-label="领证纪念">
       <span>「囍」</span>
       <i aria-hidden="true">HELLO, LOVE</i>
-      <div class="wedding-kitty-couple"><img :src="`${baseUrl}images/invitation/kitty-wedding-certificates.png`" alt="新娘 Kitty 手捧花束，与新郎 Kitty 各持一本红色结婚证" loading="lazy" draggable="false" /></div>
+      <div class="keepsake-card">
+        <p>{{ wedding.groom }} <i>&amp;</i> {{ wedding.bride }}</p>
+        <time :datetime="wedding.date.replaceAll('.', '-')">{{ wedding.date }}</time>
+      </div>
       <p class="couple-keepsake-caption">{{ copy.keepsake }}</p>
     </div>
     </ScrollSpotlights>
@@ -233,9 +226,8 @@ onBeforeUnmount(() => {
       <p class="section-mark">WELCOME TO OUR WEDDING</p>
       <h2>{{ copy.welcomeTitle[0] }}<br />{{ copy.welcomeTitle[1] }}</h2>
       <p>{{ copy.welcomeBody[0] }}<br />{{ copy.welcomeBody[1] }}</p>
-      <div class="kitty-photo-frame">
+      <div class="welcome-photo-frame">
         <PhotoSlot :src="imageSlots.portrait.src" :label="imageSlots.portrait.label" :alt="imageSlots.portrait.alt" ratio="4 / 5" previewable reveal reveal-direction="up" @preview="openPreview(0)" />
-        <KittyAccent variant="bow" />
       </div>
       <p class="names-line">{{ wedding.groom }} <i>&amp;</i> {{ wedding.bride }}</p>
     </section>
@@ -263,7 +255,6 @@ onBeforeUnmount(() => {
       <div class="details-heading"><p class="section-mark">WEDDING TIME</p><h2 id="details-title">{{ copy.detailsTitle[0] }}<br /><em>{{ copy.detailsTitle[1] }}</em></h2></div>
       <div class="date-layout date-layout-calendar">
         <div class="calendar-card">
-          <KittyAccent class="calendar-kitty" variant="face" />
           <div class="calendar-title"><strong>{{ wedding.month }} <small>/ {{ wedding.dayPadded }}</small></strong><span>— {{ wedding.year }} —</span></div>
           <div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
           <div class="calendar-grid"><span v-for="blank in wedding.calendarOffset" :key="`blank-${blank}`" aria-hidden="true" /><span v-for="day in calendarDays" :key="day" :class="{ chosen: day === wedding.dayOfMonth }" :aria-current="day === wedding.dayOfMonth ? 'date' : undefined">{{ day }}</span></div>
@@ -281,19 +272,18 @@ onBeforeUnmount(() => {
       <div class="details-rsvp"><RsvpCard /></div>
     </section>
 
-    <section id="kitty-farewell" class="kitty-farewell" aria-label="Hello Kitty 婚礼感谢场景">
-      <div class="kitty-farewell-art">
-        <button class="kitty-gift kitty-gift-left" type="button" aria-label="打开左侧礼物，撒下祝福" aria-describedby="gift-hint" @click.stop="celebrateGift"><i /></button>
-        <img :src="kittyScene" alt="完整造型的 Hello Kitty" loading="lazy" draggable="false" />
-        <button class="kitty-gift kitty-gift-right" type="button" aria-label="打开右侧礼物，撒下祝福" aria-describedby="gift-hint" @click.stop="celebrateGift"><i /></button>
-        <KittyAccent variant="bow" />
+    <section id="kitty-farewell" class="farewell" aria-label="婚礼致谢">
+      <div class="farewell-art">
+        <button class="blessing-envelope blessing-envelope-left" type="button" aria-label="打开左侧祝福信笺" aria-describedby="gift-hint" @click.stop="celebrateGift"><i aria-hidden="true" /></button>
+        <div class="farewell-seal" aria-hidden="true">囍</div>
+        <button class="blessing-envelope blessing-envelope-right" type="button" aria-label="打开右侧祝福信笺" aria-describedby="gift-hint" @click.stop="celebrateGift"><i aria-hidden="true" /></button>
       </div>
-      <div id="gift-hint" class="gift-hint"><span aria-hidden="true" />点击礼物盒，为新人送祝福<span aria-hidden="true" /></div>
+      <div id="gift-hint" class="gift-hint"><span aria-hidden="true" />点击信笺，为新人送祝福<span aria-hidden="true" /></div>
       <p>{{ copy.farewell }}</p>
       <span lang="en">Thank you for being part of our story.</span>
     </section>
 
-    <footer class="footer"><p>{{ copy.footer }}</p><strong>{{ wedding.groom }} <i>&amp;</i> {{ wedding.bride }}</strong><span>{{ wedding.date }} · {{ copy.footerDate }}</span><small>WITH LOVE &amp; A LITTLE BOW</small></footer>
+    <footer class="footer"><p>{{ copy.footer }}</p><strong>{{ wedding.groom }} <i>&amp;</i> {{ wedding.bride }}</strong><span>{{ wedding.date }} · {{ copy.footerDate }}</span><small>WITH LOVE</small></footer>
   </main>
   <FloatingMusicControl :visible="hasOpened && heroPastViewport" :playing="isPlaying" :ready="audioReady" @toggle="toggleMusic" />
   <PhotoLightbox v-model="previewIndex" :photos="previewPhotos" />
