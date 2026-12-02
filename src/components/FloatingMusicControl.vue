@@ -16,8 +16,8 @@ defineEmits<{ toggle: [] }>();
 
 <style scoped>
 .floating-music { position: fixed; z-index: 80; right: max(18px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); }
-.floating-music button { width: 54px; height: 54px; display: flex; justify-content: center; align-items: center; gap: 3px; border: 1px solid #dfacbd; border-radius: 50%; color: var(--red); background: #fff7f8f5; box-shadow: 0 7px 24px #71313e26; transition: transform .2s, background .2s; }
-.floating-music button.is-playing { background: #a72f3c; color: #fff7f8; border-color: #a72f3c; }.floating-music button:hover:not(:disabled) { transform: translateY(-2px); }.floating-music button:active:not(:disabled) { transform: scale(.95); }.floating-music button:disabled { opacity: .5; cursor: default; }
+.floating-music button { width: 54px; height: 54px; display: flex; justify-content: center; align-items: center; gap: 3px; border: 1px solid var(--line-warm); border-radius: 50%; color: var(--red); background: var(--paper-ivory); box-shadow: 0 7px 24px var(--paper-shadow); transition: transform .2s, background .2s; }
+.floating-music button.is-playing { background: var(--red); color: var(--paper-ivory); border-color: var(--red); }.floating-music button:hover:not(:disabled) { transform: translateY(-2px); }.floating-music button:active:not(:disabled) { transform: scale(.95); }.floating-music button:disabled { opacity: .5; cursor: default; }
 .floating-music svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .floating-music-bars { height: 15px; display: flex; align-items: center; gap: 2px; }.floating-music-bars i { width: 2px; height: 12px; border-radius: 2px; background: currentColor; animation: music-bar .8s ease-in-out infinite alternate; }.floating-music-bars i:nth-child(2) { height: 7px; animation-delay: -.3s; }.floating-music-bars i:nth-child(3) { height: 10px; animation-delay: -.5s; }
 @keyframes music-bar { to { transform: scaleY(.35); } }

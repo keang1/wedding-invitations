@@ -60,21 +60,14 @@ export async function createInvitationImage(): Promise<File> {
   text('TO OUR', 65, 280, '22px Georgia', ink);
   text('WEDDING', 70, 325, '22px Georgia', ink);
 
-  // A light ribbon drawing echoes the website bows without covering the photo.
-  ctx.save();
-  ctx.translate(900, 215);
-  ctx.rotate(0.12);
-  ctx.strokeStyle = '#786b64';
+  ctx.strokeStyle = '#b69b75';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.bezierCurveTo(-105, -105, -110, 45, 0, 0);
-  ctx.bezierCurveTo(100, -90, 105, 40, 0, 0);
-  ctx.bezierCurveTo(-45, 45, -80, 35, -70, 105);
-  ctx.moveTo(0, 0);
-  ctx.bezierCurveTo(5, 45, 70, 50, 45, 120);
+  ctx.moveTo(780, 219);
+  ctx.lineTo(1015, 219);
+  ctx.moveTo(885, 234);
+  ctx.lineTo(1015, 234);
   ctx.stroke();
-  ctx.restore();
 
   const y = footerTop + 65;
   text('【婚礼邀请函】', 55, y, '34px "Letter Serif"', red);

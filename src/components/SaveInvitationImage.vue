@@ -2,7 +2,6 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import ArrowIcon from './ArrowIcon.vue';
 import ModalDialog from './ModalDialog.vue';
-import KittyAccent from './KittyAccent.vue';
 import { wedding } from '@/data/wedding';
 import { createInvitationImage, invitationImageName, invitationImageSize } from '@/lib/invitation-image';
 type Device = 'ios' | 'android' | 'wechat' | 'desktop';
@@ -52,7 +51,6 @@ onBeforeUnmount(() => { if (url.value.startsWith('blob:')) URL.revokeObjectURL(u
     <header class="image-save-header"><div><span>A LITTLE KEEPSAKE</span><h2>把这份欢喜，存进相册。</h2></div><button type="button" aria-label="收起邀请图片" @click="open = false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button></header>
     <div class="image-save-summary"><span>{{ wedding.groom }} <i>&amp;</i> {{ wedding.bride }}</span><span>{{ wedding.date }}</span></div>
     <section class="image-save-scroll" tabindex="0" aria-label="邀请图片预览，可滚动或长按保存">
-      <KittyAccent class="image-save-bow" variant="bow" />
       <img v-if="url" class="invitation-image" :src="url" :alt="`${wedding.groom}与${wedding.bride}诚挚敬邀，${wedding.dateLong}，${wedding.welcome}到场、${wedding.ceremony}仪式，${wedding.address}`" :width="invitationImageSize.width" :height="invitationImageSize.height" />
       <div v-else class="image-save-loading" role="status"><span aria-hidden="true">囍</span><p>{{ generationFailed ? '这份邀请还差最后一笔' : '正在写好这份邀请…' }}</p><small>{{ generationFailed ? '请重试一次，稍后就好' : '把时间、地点和我们的期待，一起装好' }}</small><button v-if="generationFailed" type="button" class="button button-line" @click="prepareImage">重新生成</button></div>
     </section>

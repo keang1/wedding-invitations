@@ -14,9 +14,9 @@ onMounted(() => {
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const palette = [
-    'rgba(255, 183, 197, 0.75)', 'rgba(255, 192, 203, 0.70)',
-    'rgba(254, 205, 211, 0.75)', 'rgba(253, 164, 175, 0.65)',
-    'rgba(255, 240, 245, 0.85)', 'rgba(212, 175, 55, 0.35)',
+    'rgba(202, 156, 146, 0.56)', 'rgba(222, 178, 164, 0.52)',
+    'rgba(216, 184, 154, 0.58)', 'rgba(185, 126, 116, 0.47)',
+    'rgba(236, 210, 185, 0.69)', 'rgba(192, 154, 95, 0.35)',
   ];
   let width = 0;
   let height = 0;
